@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plukkliste – Global Blue</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            padding: 24px;
+        }
+
+        .page {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+
+        /* Header */
+        .header {
+            background: #003366;
+            color: #fff;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-circle {
+            width: 44px;
+            height: 44px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-circle svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .header-subtitle {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header-date {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .header-orderid {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Info section */
+        .info-section {
+            padding: 20px 28px;
+            border-bottom: 1px solid #e8e8e8;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #888;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        /* Materials */
+        .materials-section {
+            padding: 20px 28px;
+        }
+
+        .materials-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #003366;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #003366;
+        }
+
+        .category {
+            margin-bottom: 18px;
+        }
+
+        .category:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #003366;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 16px 28px;
+            background: #fafafa;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .status-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* Print button */
+        .print-bar {
+            max-width: 700px;
+            margin: 16px auto;
+            text-align: center;
+        }
+
+        .print-btn {
+            background: #003366;
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .print-btn:hover {
+            background: #004a99;
+        }
+
+        /* Error state */
+        .error-msg {
+            max-width: 700px;
+            margin: 60px auto;
+            text-align: center;
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .print-bar {
+                display: none !important;
+            }
+            .checkbox {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .header {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .materials-title {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="content"></div>
+
+<script>
+    // Parse URL parameters
+    const params = new URLSearchParams(window.location.search);
+
+    const orderId = params.get('orderId') || '';
+    const agentnr = params.get('agentnr') || '';
+    const kontakt = params.get('kontakt') || '';
+    const telefon = params.get('telefon') || '';
+    const epost = params.get('epost') || '';
+    const levering = params.get('levering') || '';
+    const adresse = params.get('adresse') || '';
+    const stempler = params.get('stempler') || '';
+    const stempelputer = params.get('stempelputer') || '';
+    const konvolutter = params.get('konvolutter') || '';
+    const diverse = params.get('diverse') || '';
+
+    function parseItems(raw) {
+        if (!raw) return [];
+        // Handle JSON array format ["item1","item2"]
+        try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed.filter(i => i.trim() !== '');
+        } catch(e) {}
+        // Handle comma-separated
+        return raw.split(',').map(s => s.trim()).filter(s => s !== '');
+    }
+
+    function buildCategory(name, items) {
+        if (items.length === 0) return '';
+        const rows = items.map(item => `
+            <div class="item-row">
+                <div class="checkbox"></div>
+                <div class="item-name">${item}</div>
+            </div>
+        `).join('');
+        return `
+            <div class="category">
+                <div class="category-name">${name}</div>
+                ${rows}
+            </div>
+        `;
+    }
+
+    const stemplerItems = parseItems(stempler);
+    const stemipelputerItems = parseItems(stempelputer);
+    const konvolutterItems = parseItems(konvolutter);
+    const diverseItems = parseItems(diverse);
+
+    const hasItems = stemplerItems.length + stemipelputerItems.length + konvolutterItems.length + diverseItems.length > 0;
+
+    if (!orderId && !hasItems) {
+        document.getElementById('content').innerHTML = `
+            <div class="error-msg">
+                <p><strong>Ingen bestillingsdata funnet.</strong></p>
+                <p style="margin-top:8px;">Denne siden åpnes fra Teams-kortet med bestillingsinfo.</p>
+            </div>
+        `;
+    } else {
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('no-NO', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+        const categories = [
+            buildCategory('Stempler', stemplerItems),
+            buildCategory('Stempelputer', stemipelputerItems),
+            buildCategory('Konvolutter', konvolutterItems),
+            buildCategory('Diverse materiell', diverseItems)
+        ].join('');
+
+        document.getElementById('content').innerHTML = `
+            <div class="page">
+                <div class="header">
+                    <div class="header-left">
+                        <div class="logo-circle">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#003366" stroke-width="2"/>
+                                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z" stroke="#003366" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="header-title">Global Blue</div>
+                            <div class="header-subtitle">Plukkliste / Pakkelapp</div>
+                        </div>
+                    </div>
+                    <div class="header-right">
+                        <div class="header-date">${dateStr}</div>
+                        <div class="header-orderid">#${orderId}</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-item">
+                        <div class="info-label">Agentnr</div>
+                        <div class="info-value">${agentnr || '–'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Kontakt</div>
+                        <div class="info-value">${kontakt || '–'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Telefon</div>
+                        <div class="info-value">${telefon || '–'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">E-post</div>
+                        <div class="info-value">${epost || '–'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Levering</div>
+                        <div class="info-value">${levering || '–'}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Adresse</div>
+                        <div class="info-value">${adresse || '–'}</div>
+                    </div>
+                </div>
+
+                <div class="materials-section">
+                    <div class="materials-title">Materiell å plukke</div>
+                    ${categories}
+                </div>
+
+                <div class="footer">
+                    <div class="footer-text">Plukkliste generert ${dateStr} — Global Blue Norge</div>
+                    <div class="status-badge">Klar til plukking</div>
+                </div>
+            </div>
+
+            <div class="print-bar">
+                <button class="print-btn" onclick="window.print()">🖨️ Skriv ut plukkliste</button>
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>
